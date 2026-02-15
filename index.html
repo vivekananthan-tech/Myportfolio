@@ -1,0 +1,2820 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vivek_Portfolio</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Caveat:wght@400;700&family=Lobster&family=Monoton&family=Open+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Playfair+Display+SC:ital,wght@0,400;0,700;1,700&family=Playfair+Display:ital,wght@0,400;0,700;1,700&family=Roboto:ital,wght@0,400;0,700;1,400;1,700&family=Source+Sans+Pro:ital,wght@0,400;0,700;1,700&family=Work+Sans:ital,wght@0,400;0,700;1,700&display=swap" rel="stylesheet" />
+
+    <!-- External Fonts -->
+    <link rel="stylesheet" type="text/css" href="https://fonts.cdnfonts.com/css/longsile" />
+    <link rel="stylesheet" type="text/css" href="https://fonts.cdnfonts.com/css/thegoodmonolith" />
+    <link rel="stylesheet" type="text/css" href="https://fonts.cdnfonts.com/css/pp-neue-montreal" />
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Devicon for Skills Section -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+
+    <!-- GSAP (Core + CustomEase - both FREE) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/CustomEase.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bree+Serif&family=Caveat:wght@400;700&family=Lobster&family=Monoton&family=Open+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Playfair+Display+SC:ital,wght@0,400;0,700;1,700&family=Playfair+Display:ital,wght@0,400;0,700;1,700&family=Roboto:ital,wght@0,400;0,700;1,400;1,700&family=Source+Sans+Pro:ital,wght@0,400;0,700;1,700&family=Work+Sans:ital,wght@0,400;0,700;1,700&display=swap');
+
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --text: #00ffcc;
+            --bg: #000000;
+            --section-bg: #0a0a0a;
+            --card-bg: #111111;
+            --highlight-bg: #00ffcc;
+            --type-line-opacity: 0.05;
+        }
+
+        body {
+            background-color: var(--bg);
+            min-height: 100vh;
+            overflow-x: hidden;
+            font-family: "Longsile", sans-serif;
+            position: relative;
+            color: #ffffff;
+            cursor: none;
+            /* Hide default cursor for better sparkle effect */
+        }
+
+        /* Cursor Sparkles Styles */
+        #sparkle-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .sparkle {
+            position: absolute;
+            border-radius: 50%;
+            background-color: #00ffcc;
+            animation: sparkleAnimation 1s ease-out forwards;
+            pointer-events: none;
+        }
+
+        @keyframes sparkleAnimation {
+            0% {
+                transform: scale(1) translateY(0);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(0) translateY(-30px);
+                opacity: 0;
+            }
+        }
+
+        /* Navigation Bar Styles */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 255, 204, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            padding: 1rem 2rem;
+            background: rgba(0, 0, 0, 0.95);
+        }
+
+        .logo {
+            font-family: "TheGoodMonolith", monospace;
+            font-size: 1.5rem;
+            color: var(--text);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            z-index: 1001;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links li {
+            position: relative;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-family: "PP Neue Montreal", sans-serif;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--text);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: #ffffff;
+        }
+
+        .nav-links a.active {
+            color: #ffffff;
+        }
+
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 24px;
+            height: 18px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .mobile-toggle span {
+            display: block;
+            height: 2px;
+            width: 100%;
+            background-color: var(--text);
+            transition: all 0.3s ease;
+        }
+
+        .mobile-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .mobile-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .mobile-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+
+        .background-frame {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-image: url("https://assets.codepen.io/7558/web03.webp");
+            background-size: 100% 100%;
+            background-position: center;
+            z-index: 0;
+            pointer-events: none;
+            filter: hue-rotate(120deg) contrast(1.2) brightness(0.7);
+        }
+
+        .bottom-gradient {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 40vh;
+            background: linear-gradient(to top,
+                    rgba(0, 0, 0, 1) 0%,
+                    rgba(0, 0, 0, 0) 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .background-image {
+            position: fixed;
+            width: calc(100%);
+            height: calc(100vh);
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            z-index: 1;
+            mix-blend-mode: multiply;
+            transition: opacity 0.8s ease-in-out;
+        }
+
+        .background-image.default {
+            background-image: url("https://assets.codepen.io/7558/wave-bg-001.webp");
+            opacity: 1;
+            filter: hue-rotate(120deg) contrast(1.2) brightness(0.7);
+        }
+
+        .background-image.code {
+            background-image: url("https://assets.codepen.io/7558/wave-bg-002.webp");
+            filter: hue-rotate(120deg) contrast(1.2) brightness(0.7);
+        }
+
+        .background-image.build {
+            background-image: url("https://assets.codepen.io/7558/wave-bg-003.webp");
+            filter: hue-rotate(120deg) contrast(1.2) brightness(0.7);
+        }
+
+        .background-image.debug {
+            background-image: url("https://assets.codepen.io/7558/wave-bg-004.webp");
+            filter: hue-rotate(120deg) contrast(1.2) brightness(0.7);
+        }
+
+        .text-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .text-item {
+            position: absolute;
+            color: var(--text);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            opacity: 0.8;
+            white-space: nowrap;
+            font-family: "TheGoodMonolith", monospace;
+            z-index: 0;
+        }
+
+        .text-item::after {
+            content: "";
+            position: absolute;
+            top: -2px;
+            left: -4px;
+            width: 0;
+            height: calc(100% + 4px);
+            background-color: var(--highlight-bg);
+            z-index: 1;
+            transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .text-item.highlight::after {
+            width: calc(100% + 8px);
+        }
+
+        .text-item.highlight-reverse::after {
+            width: 0;
+            right: -4px;
+            left: auto;
+        }
+
+        .main-content {
+            position: relative;
+            z-index: 10;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .sliced-container {
+            position: relative;
+            width: auto;
+            max-width: 100%;
+            margin: 0 auto;
+            transform: translateZ(0);
+        }
+
+        .text-row {
+            position: relative;
+            width: 100%;
+            height: 140px;
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: visible;
+            z-index: 100;
+        }
+
+        .text-content,
+        .char,
+        .char-inner {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+            transform: translateZ(0);
+            will-change: transform;
+            backface-visibility: hidden;
+        }
+
+        .text-content {
+            position: relative;
+            font-size: 10rem;
+            font-weight: normal;
+            text-transform: uppercase;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+            color: var(--text);
+            letter-spacing: 0px;
+            transition: letter-spacing 0.5s ease;
+            visibility: visible;
+            transform: translate3d(0, 0, 0);
+        }
+
+        .text-row:hover .text-content {
+            letter-spacing: 5px;
+        }
+
+        .interactive-area {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            cursor: pointer;
+        }
+
+        .char {
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+            max-width: 80px;
+            transition: max-width 0.64s cubic-bezier(0.86, 0, 0.07, 1);
+            margin-right: 0px;
+        }
+
+        .text-row.active .char::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 1px;
+            height: 80%;
+            background-color: rgba(0, 255, 204, 0.2);
+            transform: none;
+            opacity: 0;
+            animation: fadeIn 0.3s forwards;
+            animation-delay: calc(var(--char-index, 0) * 0.05s);
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .char.narrow-char {
+            max-width: 40px;
+        }
+
+        .char:last-child::after {
+            display: none;
+        }
+
+        .char-inner {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+            height: 100%;
+            will-change: transform;
+            transform: translate3d(-20px, 0, 0);
+        }
+
+        /* KINETIC TYPE FIXES */
+        .type {
+            position: fixed;
+            height: 100vmax;
+            width: 100vmax;
+            text-transform: uppercase;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            top: 50%;
+            left: 50%;
+            margin-top: -50vmax;
+            margin-left: -50vmax;
+            will-change: transform;
+            z-index: 5;
+            transform-style: preserve-3d;
+            pointer-events: none;
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .type-line {
+            white-space: nowrap;
+            font-size: clamp(7rem, 18.75vh, 15rem);
+            line-height: 0.75;
+            font-weight: bold;
+            font-family: "PP Neue Montreal", sans-serif;
+            color: #ffffff;
+            opacity: var(--type-line-opacity);
+            user-select: none;
+            will-change: transform, opacity;
+            position: relative;
+            width: 100%;
+            text-align: center;
+            margin: -2rem 0;
+        }
+
+        .type-line.odd {
+            z-index: 50;
+        }
+
+        .type-line.even {
+            z-index: 150;
+        }
+
+        /* NEW SECTIONS STYLES WITH ANIMATIONS */
+        .section {
+            min-height: 100vh;
+            padding: 80px 2rem;
+            background: var(--section-bg);
+            position: relative;
+            z-index: 20;
+            overflow: hidden;
+            color: #ffffff;
+        }
+
+        .section-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .section-title {
+            font-family: "TheGoodMonolith", monospace;
+            font-size: 3rem;
+            color: #ffffff;
+            margin-bottom: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #00ffcc, #0099ff);
+            transition: width 1.2s ease;
+        }
+
+        .section.in-view .section-title::after {
+            width: 200px;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text {
+            font-family: "PP Neue Montreal", sans-serif;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #cccccc;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .about-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #00ffcc, #0099ff);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000000;
+            font-family: "TheGoodMonolith", monospace;
+            font-size: 1.5rem;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateX(50px) rotate(5deg);
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 1s ease;
+        }
+
+        .about-image:hover::before {
+            left: 100%;
+        }
+
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .shape {
+            position: absolute;
+            background: rgba(0, 255, 204, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .shape:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .shape:nth-child(2) {
+            width: 120px;
+            height: 120px;
+            top: 60%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+
+        .shape:nth-child(3) {
+            width: 60px;
+            height: 60px;
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+            }
+        }
+
+        /* ENHANCED SKILLS SECTION WITH ICON CARDS */
+        .skills-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-category {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .skill-category::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 204, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .skill-category:hover::before {
+            left: 100%;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 255, 204, 0.1);
+        }
+
+        .skill-category-title {
+            font-family: "TheGoodMonolith", monospace;
+            font-size: 1.5rem;
+            color: #ffffff;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .skill-category-title::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: #00ffcc;
+            transition: width 0.3s ease;
+        }
+
+        .skill-category:hover .skill-category-title::after {
+            width: 100%;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1rem;
+        }
+
+        .skill-card {
+            background: rgba(0, 255, 204, 0.1);
+            border-radius: 10px;
+            padding: 1.5rem 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(0, 255, 204, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .skill-card:hover::before {
+            left: 100%;
+        }
+
+        .skill-card:hover {
+            background: #00ffcc;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 255, 204, 0.3);
+        }
+
+        .skill-card i {
+            font-size: 2.5rem;
+            color: var(--text);
+            margin-bottom: 0.8rem;
+            transition: all 0.3s ease;
+            filter: drop-shadow(0 0 5px rgba(0, 255, 204, 0.5));
+        }
+
+        .skill-card:hover i {
+            transform: scale(1.2);
+            color: #000000;
+            filter: drop-shadow(0 0 10px rgba(0, 255, 204, 0.8));
+        }
+
+        .skill-card p {
+            font-size: 0.9rem;
+            color: var(--text);
+            font-weight: bold;
+            text-align: center;
+            transition: all 0.3s ease;
+            margin: 0;
+        }
+
+        .skill-card:hover p {
+            color: #000000;
+        }
+
+        /* Custom icons for non-devicon skills */
+        .custom-icon {
+            font-size: 2.5rem;
+            color: var(--text);
+            margin-bottom: 0.8rem;
+            transition: all 0.3s ease;
+            filter: drop-shadow(0 0 5px rgba(0, 255, 204, 0.5));
+        }
+
+        .skill-card:hover .custom-icon {
+            transform: scale(1.2);
+            color: #000000;
+            filter: drop-shadow(0 0 10px rgba(0, 255, 204, 0.8));
+        }
+
+        /* Floating animation for categories */
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .skill-category:nth-child(odd) {
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .skill-category:nth-child(even) {
+            animation: float 8s ease-in-out infinite 2s;
+        }
+
+        /* PROJECTS SECTION */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(60px) scale(0.95);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 204, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .project-card:hover::before {
+            left: 100%;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 255, 204, 0.1);
+        }
+
+        .project-title {
+            font-family: "TheGoodMonolith", monospace;
+            font-size: 1.5rem;
+            color: #ffffff;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .project-title::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #00ffcc;
+            transition: width 0.3s ease;
+        }
+
+        .project-card:hover .project-title::after {
+            width: 100%;
+        }
+
+        .project-description {
+            font-family: "PP Neue Montreal", sans-serif;
+            color: #cccccc;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.4s ease 0.1s;
+            flex-grow: 1;
+        }
+
+        .project-card.in-view .project-description {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.4s ease 0.2s;
+        }
+
+        .project-card.in-view .project-tech {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .tech-tag {
+            background: rgba(0, 255, 204, 0.1);
+            color: #00ffcc;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-family: "PP Neue Montreal", sans-serif;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .tech-tag:hover {
+            transform: scale(1.1);
+            background: #00ffcc;
+            color: #000000;
+        }
+
+        .tech-icon {
+            font-size: 0.9rem;
+            width: 16px;
+            text-align: center;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: auto;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background: #000000;
+            color: #00ffcc;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-family: "PP Neue Montreal", sans-serif;
+            font-weight: bold;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.4s ease 0.3s;
+            flex: 1;
+            text-align: center;
+        }
+
+        .project-card.in-view .project-link {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .project-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .project-link:hover::before {
+            left: 100%;
+        }
+
+        .project-link:hover {
+            background: #00ffcc;
+            color: #000000;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 255, 204, 0.3);
+        }
+
+        .project-link.video {
+            background: rgba(255, 0, 0, 0.1);
+            color: #ff5555;
+        }
+
+        .project-link.video:hover {
+            background: #ff5555;
+            color: #000000;
+        }
+
+        /* YouTube Video Container */
+        .project-video-container {
+            position: relative;
+            width: 100%;
+            height: 0;
+            padding-bottom: 56.25%;
+            /* 16:9 aspect ratio */
+            margin-bottom: 1.5rem;
+            border-radius: 10px;
+            overflow: hidden;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.4s ease 0.15s;
+        }
+
+        .project-card.in-view .project-video-container {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .project-video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 10px;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-info {
+            font-family: "PP Neue Montreal", sans-serif;
+            opacity: 0;
+            transform: translateX(-50px);
+        }
+
+        .contact-item {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: var(--card-bg);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .contact-item:hover {
+            transform: translateX(10px);
+            border-left: 4px solid #00ffcc;
+            box-shadow: 0 5px 15px rgba(0, 255, 204, 0.1);
+        }
+
+        .contact-label {
+            font-weight: bold;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+            display: block;
+            font-size: 1.1rem;
+        }
+
+        .contact-value {
+            color: #cccccc;
+            font-size: 1.1rem;
+            transition: color 0.3s ease;
+        }
+
+        .contact-item:hover .contact-value {
+            color: #00ffcc;
+        }
+
+        .contact-form {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            transform: translateX(50px);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-family: "PP Neue Montreal", sans-serif;
+            color: #ffffff;
+            font-weight: bold;
+            transform: translateY(20px);
+            opacity: 0;
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            font-family: "PP Neue Montreal", sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: rgba(0, 0, 0, 0.5);
+            color: #ffffff;
+            transform: translateY(20px);
+            opacity: 0;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: #00ffcc;
+            box-shadow: 0 0 0 3px rgba(0, 255, 204, 0.1);
+            transform: translateY(0);
+        }
+
+        .form-textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #000000, #333);
+            color: #00ffcc;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 25px;
+            font-family: "PP Neue Montreal", sans-serif;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            transform: translateY(20px);
+            opacity: 0;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 204, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #00ffcc, #0099ff);
+            color: #000000;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 255, 204, 0.3);
+        }
+
+        /* Scroll progress indicator */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, #00ffcc, #0099ff);
+            z-index: 1001;
+            transition: width 0.1s ease;
+        }
+
+        /* Particle background for sections */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(0, 255, 204, 0.05);
+            border-radius: 50%;
+            animation: particle-float 8s ease-in-out infinite;
+        }
+
+        @keyframes particle-float {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            33% {
+                transform: translateY(-30px) rotate(120deg);
+            }
+
+            66% {
+                transform: translateY(15px) rotate(240deg);
+            }
+        }
+
+        /* Mobile Optimization */
+        @media screen and (max-width: 992px) {
+            .text-content {
+                font-size: 7rem;
+            }
+
+            .text-row {
+                height: 110px;
+            }
+
+            .type-line {
+                font-size: clamp(5rem, 12vh, 10rem);
+            }
+
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .skills-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media screen and (max-width: 768px) {
+            .navbar {
+                padding: 1rem;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background: rgba(0, 0, 0, 0.95);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transition: right 0.3s ease;
+                backdrop-filter: blur(10px);
+                border-left: 1px solid rgba(0, 255, 204, 0.1);
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .mobile-toggle {
+                display: flex;
+            }
+
+            .text-content {
+                font-size: 5rem;
+            }
+
+            .text-row {
+                height: 80px;
+                margin: 8px 0;
+            }
+
+            .type-line {
+                font-size: clamp(3.5rem, 8vh, 7rem);
+            }
+
+            .text-item {
+                font-size: 0.7rem;
+            }
+
+            .section {
+                padding: 80px 1rem;
+            }
+
+            .section-content {
+                padding: 1rem;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .contact-form {
+                padding: 1.5rem;
+            }
+
+            .project-links {
+                flex-direction: column;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+                gap: 0.8rem;
+            }
+
+            .skill-card {
+                padding: 1rem 0.5rem;
+            }
+
+            .skill-card i,
+            .custom-icon {
+                font-size: 2rem;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            .text-content {
+                font-size: 3.5rem;
+            }
+
+            .text-row {
+                height: 60px;
+                margin: 6px 0;
+            }
+
+            .type-line {
+                font-size: clamp(2.5rem, 6vh, 5rem);
+            }
+
+            .text-item {
+                font-size: 0.6rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .about-text {
+                font-size: 1rem;
+            }
+
+            .project-card {
+                padding: 1.5rem;
+            }
+
+            .skill-category {
+                padding: 1.5rem;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+                gap: 0.5rem;
+            }
+
+            .skill-card {
+                padding: 0.8rem 0.3rem;
+            }
+
+            .skill-card i,
+            .custom-icon {
+                font-size: 1.8rem;
+            }
+
+            .skill-card p {
+                font-size: 0.8rem;
+            }
+        }
+
+
+
+
+
+
+
+        /* PROJECT TECH TAGS */
+        .tech-tag {
+            background: #00ffcc;
+            /* Force black text */
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-family: "PP Neue Montreal", sans-serif;
+
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            color: #00ffcc;
+            background: rgba(0, 255, 204, 0.1);
+
+        }
+
+        .tech-tag:hover {
+            transform: scale(1.1);
+            background: #00e6b8;
+            color: white;
+            ;
+            /* Keep black on hover */
+        }
+
+        .tech-icon {
+            font-size: 0.9rem;
+            width: 16px;
+            text-align: center;
+            color: #00ffcc;
+            /* Make icons black too */
+        }
+
+        .about-image {
+            width: 100%;
+            height: 600px;
+        }
+
+
+        @media screen and (max-width:576px) {
+            .about-image {
+                width: 100%;
+                height: 350px;
+            }
+        }
+
+        .skills-grid {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+        }
+
+        .skill-card {
+            min-width: 110px;
+            min-height: 110px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Cursor Sparkles Container -->
+    <div id="sparkle-container"></div>
+
+    <!-- Scroll Progress -->
+    <div class="scroll-progress"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">Portfolio</div>
+        <ul class="nav-links">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="mobile-toggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="main-section">
+        <div class="background-frame"></div>
+        <div class="background-image default" id="default-bg"></div>
+        <div class="background-image code" id="code-bg"></div>
+        <div class="background-image build" id="build-bg"></div>
+        <div class="background-image debug" id="debug-bg"></div>
+        <div class="bottom-gradient"></div>
+        <div class="text-background">
+            <div class="text-item" style="top: 5%; left: 8%;" data-text="CODE">CODE</div>
+            <div class="text-item" style="top: 5%; left: 15%;" data-text="FLOW">FLOW</div>
+            <div class="text-item" style="top: 5%; left: 28%;" data-text="DEBUG">DEBUG</div>
+            <div class="text-item" style="top: 5%; left: 42%;" data-text="ITERATE">ITERATE</div>
+            <div class="text-item" style="top: 5%; left: 55%;" data-text="OPTIMIZE">OPTIMIZE</div>
+            <div class="text-item" style="top: 5%; left: 75%;" data-text="&">& </div>
+            <div class="text-item" style="top: 5%; left: 85%;" data-text="BUILD">BUILD</div>
+            <div class="text-item" style="top: 10%; left: 12%;" data-text="WRITE">WRITE</div>
+            <div class="text-item" style="top: 10%; left: 45%;" data-text="CLEAN">CLEAN</div>
+            <div class="text-item" style="top: 10%; right: 20%;" data-text="CODE">CODE</div>
+            <div class="text-item" style="top: 15%; left: 8%;" data-text="THE">THE</div>
+            <div class="text-item" style="top: 15%; left: 30%;" data-text="DEVELOPER">DEVELOPER</div>
+            <div class="text-item" style="top: 15%; left: 55%;" data-text="MINDSET">MINDSET</div>
+            <div class="text-item" style="top: 15%; right: 20%;" data-text="IS">IS</div>
+            <div class="text-item" style="top: 15%; right: 5%;" data-text="PROBLEM-SOLVING">PROBLEM-SOLVING</div>
+            <div class="text-item" style="top: 25%; left: 5%;" data-text="A">A</div>
+            <div class="text-item" style="top: 25%; left: 10%;" data-text="L">L</div>
+            <div class="text-item" style="top: 25%; left: 15%;" data-text="G">G</div>
+            <div class="text-item" style="top: 25%; left: 20%;" data-text="O">O</div>
+            <div class="text-item" style="top: 25%; left: 25%;" data-text="R">R</div>
+            <div class="text-item" style="top: 25%; left: 30%;" data-text="I">I</div>
+            <div class="text-item" style="top: 25%; left: 35%;" data-text="T">T</div>
+            <div class="text-item" style="top: 25%; left: 40%;" data-text="H">H</div>
+            <div class="text-item" style="top: 25%; left: 45%;" data-text="M">M</div>
+            <div class="text-item" style="top: 25%; left: 50%;" data-text="S">S</div>
+            <div class="text-item" style="top: 25%; right: 5%;" data-text="IS THE KEY">IS THE KEY</div>
+            <div class="text-item" style="top: 35%; left: 25%;" data-text="MASTER YOUR TOOLS">MASTER YOUR TOOLS</div>
+            <div class="text-item" style="top: 35%; left: 65%;" data-text="THINK LOGICALLY">THINK LOGICALLY</div>
+            <div class="text-item" style="top: 50%; left: 5%;" data-text="EMBRACE ERRORS">EMBRACE ERRORS</div>
+            <div class="text-item" style="top: 50%; right: 5%;" data-text="QUESTION ASSUMPTIONS">QUESTION ASSUMPTIONS</div>
+            <div class="text-item" style="top: 75%; left: 20%;" data-text="LOGIC">LOGIC</div>
+            <div class="text-item" style="top: 75%; right: 20%;" data-text="PATTERNS">PATTERNS</div>
+            <div class="text-item" style="top: 80%; left: 10%;" data-text="CODE">CODE</div>
+            <div class="text-item" style="top: 80%; left: 35%;" data-text="PRECISION">PRECISION</div>
+            <div class="text-item" style="top: 80%; left: 65%;" data-text="ANALYSIS">ANALYSIS</div>
+            <div class="text-item" style="top: 80%; right: 10%;" data-text="BUILD">BUILD</div>
+            <div class="text-item" style="top: 85%; left: 25%;" data-text="SIMPLIFY">SIMPLIFY</div>
+            <div class="text-item" style="top: 85%; right: 25%;" data-text="REFACTOR">REFACTOR</div>
+        </div>
+        <div class="main-content">
+            <div class="sliced-container">
+                <div class="text-row" data-row-id="code">
+                    <div class="text-content" data-text="CODE">CODE</div>
+                    <div class="interactive-area"></div>
+                </div>
+                <div class="text-row" data-row-id="build">
+                    <div class="text-content" data-text="BUILD">BUILD</div>
+                    <div class="interactive-area"></div>
+                </div>
+                <div class="text-row" data-row-id="debug">
+                    <div class="text-content" data-text="DEBUG">DEBUG</div>
+                    <div class="interactive-area"></div>
+                </div>
+            </div>
+        </div>
+        <div class="type" id="kinetic-type" aria-hidden="true">
+            
+            <div class="type-line odd">code code code</div>
+            <div class="type-line even">build build build</div>
+            <div class="type-line odd">debug debug debug</div>
+            <div class="type-line even">code code code</div>
+            <div class="type-line odd">build build build</div>
+            <div class="type-line even">debug debug debug</div>
+            <div class="type-line odd">code code code</div>
+            <div class="type-line even">build build build</div>
+            <div class="type-line odd">debug debug debug</div>
+            <div class="type-line even">code code code</div>
+            <div class="type-line odd">build build build</div>
+            <div class="type-line even">debug debug debug</div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="particles" id="about-particles"></div>
+        <div class="section-content">
+            <h2 class="section-title">About Me</h2>
+            <div class="">
+                <div class="about-text">
+                    <p>I’m a Java Full-Stack Developer (Fresher) with a strong passion for building modern, responsive, and efficient web applications. I have completed Java Full-Stack Development training, where I gained hands-on experience in both front-end and back-end technologies.</p>
+                    <br>
+                    <p>On the front end, I work with HTML, CSS, JavaScript, and ReactJS to create clean, user-friendly interfaces. On the back end, I use Core Java, JDBC, Servlets, JSP, Hibernate, Spring, and Spring Boot to develop scalable and well-structured applications.</p>
+                    <br>
+                    <p>I enjoy turning ideas into functional applications and believe in writing clean, readable, and maintainable code. As a fresher, I am highly motivated to learn, adapt, and grow in a professional environment while contributing to real-world projects..</p>
+                    <br>
+                    <p>I am actively seeking an entry-level Java Full-Stack Developer role, where I can apply my skills, gain industry experience, and continue evolving as a developer.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section - ENHANCED WITH ICON CARDS -->
+    <section id="skills" class="section">
+        <div class="particles" id="skills-particles"></div>
+        <div class="section-content">
+            <h2 class="section-title">Skills</h2>
+            <div class="skills-content">
+                <!-- Frontend Skills -->
+                <div class="skill-category">
+                    <h3 class="skill-category-title">Frontend</h3>
+                    <div class="skills-grid">
+                        <div class="skill-card">
+                            <i class="devicon-html5-plain"></i>
+                            <p>HTML5</p>
+                        </div>
+                        <div class="skill-card">
+                            <i class="devicon-css3-plain"></i>
+                            <p>CSS3</p>
+                        </div>
+                        <div class="skill-card">
+                            <i class="devicon-javascript-plain"></i>
+                            <p>JavaScript</p>
+                        </div>
+                        <div class="skill-card">
+                            <i class="devicon-react-original"></i>
+                            <p>React.js</p>
+                        </div>
+                        
+                    </div>
+                </div>
+
+                <!-- Backend Skills -->
+                <div class="skill-category">
+                    <h3 class="skill-category-title">Backend</h3>
+              <div class="skills-grid">
+    <div class="skill-card">
+        <i class="devicon-java-plain"></i>
+        <p>Java</p>
+    </div>
+    <div class="skill-card">
+        <i class="fas fa-database custom-icon"></i>
+        <p>JDBC</p>
+    </div>
+    <div class="skill-card">
+        <i class="devicon-hibernate-plain"></i>
+        <p>Hibernate</p>
+    </div>
+    <div class="skill-card">
+        <i class="devicon-spring-plain"></i>
+        <p>SpringBoot</p>
+    </div>
+    <div class="skill-card">
+        <i class="fas fa-server custom-icon"></i>
+        <p>Servlet/JSP</p>
+    </div>
+    <div class="skill-card">
+        <i class="devicon-mysql-plain"></i>
+        <p>SQL</p>
+    </div>
+</div>
+                </div>
+
+                <!-- Core Concepts -->
+                <div class="skill-category">
+                    <h3 class="skill-category-title">Core Concepts</h3>
+                    <div class="skills-grid">
+                        <div class="skill-card">
+                            <i class="fas fa-sitemap custom-icon"></i>
+                            <p> Intermediate level Data Structures</p>
+                        </div>
+                        <div class="skill-card">
+                            <i class="fas fa-cogs custom-icon"></i>
+                            <p>Algorithms</p>
+                        </div>
+                        <div class="skill-card">
+                            <i class="fas fa-lightbulb custom-icon"></i>
+                            <p>Problem Solving</p>
+                        </div>
+                        <div class="skill-card">
+                            <i class="fas fa-bug custom-icon"></i>
+                            <p>Debugging</p>
+                        </div>
+                        <div class="skill-card">
+                            <i class="devicon-git-plain"></i>
+                            <p>Version Control</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section">
+        <div class="particles" id="projects-particles"></div>
+        <div class="section-content">
+            <h2 class="section-title">Projects</h2>
+            <div class="projects-grid">
+                <!-- User Management REST API -->
+                <div class="project-card">
+                    <h3 class="project-title">House Shifting Service</h3>
+                    <div class="project-video-container">
+                        <!-- Replace VIDEO_ID with your actual YouTube video ID -->
+                       <img src="https://tse2.mm.bing.net/th/id/OIP.xdNbCwnN9GgvJsN5NmAoggHaEK?cb=defcachec2&rs=1&pid=ImgDetMain&o=7&rm=3" alt="">
+                    </div>
+                    <p class="project-description">●Developed a web-based application that allows users to book house shifting 
+services online with real-time service availability and customer information 
+management.
+● Implemented customer data storage, booking management, and automated 
+scheduling, reducing manual coordination by over 70% and improving service.</p>
+                   <div class="project-tech">
+    <span class="tech-tag">
+        <i class="fab fa-node-js tech-icon"></i>
+        HTML5
+    </span>
+    <span class="tech-tag">
+        <i class="fas fa-server tech-icon"></i>
+        CSS3
+    </span>
+    <span class="tech-tag">
+        <i class="fas fa-database tech-icon"></i>
+        JAVASCRIPT
+    </span>
+    <span class="tech-tag">
+        <i class="fas fa-shield-alt tech-icon"></i>
+        MYSQL
+    </span>
+</div>
+               
+                </div>
+
+                <!-- Stock Portfolio Tracker -->
+                <div class="project-card">
+                    <h3 class="project-title">Automated Stock Portfolio Tracker</h3>
+                    <div class="project-video-container">
+                        <!-- Replace VIDEO_ID with your actual YouTube video ID -->
+                       <img src="https://www.eloquens.com/i/p/6/6876/91821/1/stock-valuation-automated-stock-portfolio-tracker-spreadsheet-track-your-growth-dividend-stocks-anywhere.jpg" alt="">
+                    </div>
+                    <p class="project-description">n8n automation that tracks Indian stock portfolio daily and delivers updates via Telegram. Features real-time price checking, portfolio analysis, and Google Sheets logging.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">
+                            <i class="fas fa-robot tech-icon"></i>
+                            n8n
+                        </span>
+                        <span class="tech-tag">
+                            <i class="fas fa-chart-line tech-icon"></i>
+                            Yahoo Finance API
+                        </span>
+                        <span class="tech-tag">
+                            <i class="fab fa-google tech-icon"></i>
+                            Google Sheets
+                        </span>
+                        <span class="tech-tag">
+                            <i class="fab fa-telegram tech-icon"></i>
+                            Telegram
+                        </span>
+                    </div>
+                   
+                </div>
+
+                <!-- Skin Disease Detection -->
+                <div class="project-card">
+                    <h3 class="project-title">Android Shopping Assistant for visually impaired person</h3>
+                    <div class="project-video-container">
+                        <!-- Replace VIDEO_ID with your actual YouTube video ID -->
+                      <img src="https://i.ytimg.com/vi/7eIuwo9RjHU/maxresdefault.jpg" alt="">
+                    </div>
+                    <p class="project-description">● Created a hybrid web and mobile application to enhance shopping experiences 
+for visually impaired users by integrating AI-powered voice assistance for real-time
+product descriptions and navigation.
+● Improved accessibility and usability, achieving 80%+ satisfaction in testing with 
+visually impaired users..</p>
+                 <div class="project-tech">
+    <span class="tech-tag">
+        <i class="fas fa-brain tech-icon"></i>
+        php
+    </span>
+    <span class="tech-tag">
+        <i class="fab fa-python tech-icon"></i>
+        java
+    </span>
+    <span class="tech-tag">
+        <i class="fas fa-camera tech-icon"></i>
+        AI
+    </span>
+    <span class="tech-tag">
+        <i class="fas fa-heartbeat tech-icon"></i>
+        audio convertion
+    </span>
+</div>
+                    
+                </div>
+
+                <!-- Quiz Application -->
+                <div class="project-card">
+                    <h3 class="project-title">Quiz Application</h3>
+                    <div class="project-video-container">
+                        <!-- Replace VIDEO_ID with your actual YouTube video ID -->
+                      <img src="https://www.sourcecodester.com/sites/default/files/images/rems/qa.png " alt="">
+                    </div>
+                    <p class="project-description">Full-stack quiz application with user authentication, multiple quiz categories, and real-time scoring. Features data validation and user profile management.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">
+                            <i class="fab fa-microsoft tech-icon"></i>
+                            ASP.NET
+                        </span>
+                        <span class="tech-tag">
+                            <i class="fas fa-database tech-icon"></i>
+                            MS SQL
+                        </span>
+                        <span class="tech-tag">
+                            <i class="fab fa-js-square tech-icon"></i>
+                            JavaScript
+                        </span>
+                        <span class="tech-tag">
+                            <i class="fab fa-css3-alt tech-icon"></i>
+                            CSS3
+                        </span>
+                    </div>
+                
+                </div>
+
+                <!-- Fenesta Voice Assistant -->
+                <di class="project-card">
+                    <h3 class="project-title">Parking Management system</h3>
+                    <div class="project-video-container">
+                       <img src="https://www.dunaparkkavehaz.com/wp-content/uploads/2021/05/Benefits-of-car-parking-management-systems.jpg" alt="">
+                    </div>
+                    <p class="project-description">Built a Java-based desktop application to efficiently manage parking slot 
+allocation and ticket generation.
+● Applied Core Java and Data Structures to automate vehicle entry/exit 
+tracking and reduce manual errors.
+● Designed modular code for easy updates and better maintainability..</p>
+               <div class="project-tech">
+    <span class="tech-tag">
+        <i class="devicon-java-plain tech-icon"></i>
+        core java
+    </span>
+    <span class="tech-tag">
+        <i class="fas fa-server tech-icon"></i>
+        Advance java
+    </span>
+    <span class="tech-tag">
+        <i class="fas fa-code-branch tech-icon"></i>
+        DSA
+    </span>
+    <span class="tech-tag">
+        <i class="fas fa-parking tech-icon"></i>
+        allocation
+    </span>
+</div>
+                   
+            
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="particles" id="contact-particles"></div>
+        <div class="section-content">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span class="contact-label">Email</span>
+                        <span class="contact-value">vivekananthanv477@gmail.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-label">Location</span>
+                        <span class="contact-value">Chennai,Tamil Nadu, India</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-label">LinkedIn</span>
+                        <span class="contact-value">
+                            <a href="https://www.linkedin.com/in/vivekananthan-v" target="_blank" style="color: #00ffcc; text-decoration: none;">
+                                linkedin.com/in/vivekananthan-v
+                            </a>
+                        </span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-label">GitHub</span>
+                        <span class="contact-value">
+                            <a href="https://github.com/" target="_blank" style="color: #00ffcc; text-decoration: none;">
+                                github.com/vivekananthan
+                            </a>
+                        </span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-label">Availability</span>
+                        <span class="contact-value">Open to new opportunities</span>
+                    </div>
+                </div>
+                <form class="contact-form" action="https://formspree.io/f/mjkpbdwv" method="POST">
+                    <input type="hidden" name="_subject" value="New message from your portfolio">
+                    <input type="hidden" name="_replyto" value="vhariharan.work@gmail.com">
+                    <!-- Honeypot field for spam protection -->
+                    <input type="text" name="_gotcha" style="display:none">
+
+                    <div class="form-group">
+                        <label class="form-label" for="name">Name</label>
+                        <input type="text" id="name" name="name" class="form-input" placeholder="Your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="email">Email</label>
+                        <input type="email" id="email" name="email" class="form-input" placeholder="Your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="subject">Subject</label>
+                        <input type="text" id="subject" name="subject" class="form-input" placeholder="Project discussion" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="message">Message</label>
+                        <textarea id="message" name="message" class="form-textarea" placeholder="Tell me about your project..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Register GSAP plugins
+        gsap.registerPlugin(CustomEase, ScrollTrigger);
+
+        // Helper: manually split text into <span> chars
+        function splitTextToChars(element) {
+            const text = element.textContent;
+            element.textContent = '';
+            const chars = [];
+            for (let char of text) {
+                const span = document.createElement('span');
+                span.className = 'char';
+                span.innerHTML = char === ' ' ? '&nbsp;' : char;
+                element.appendChild(span);
+                chars.push(span);
+            }
+            return chars;
+        }
+
+        // Create particles for sections
+        function createParticles(container, count = 15) {
+            for (let i = 0; i < count; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+
+                const size = Math.random() * 60 + 20;
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                const delay = Math.random() * 5;
+
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${left}%`;
+                particle.style.top = `${top}%`;
+                particle.style.animationDelay = `${delay}s`;
+
+                container.appendChild(particle);
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            CustomEase.create("customEase", "0.86, 0, 0.07, 1");
+            CustomEase.create("mouseEase", "0.25, 0.1, 0.25, 1");
+
+            // Initialize particles
+            const particleContainers = document.querySelectorAll('.particles');
+            particleContainers.forEach(container => {
+                createParticles(container);
+            });
+
+            // Scroll progress indicator
+            window.addEventListener('scroll', function() {
+                const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+                const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrolled = (winScroll / height) * 100;
+                document.querySelector('.scroll-progress').style.width = scrolled + '%';
+            });
+
+            // Navigation functionality
+            const navbar = document.querySelector('.navbar');
+            const mobileToggle = document.querySelector('.mobile-toggle');
+            const navLinks = document.querySelector('.nav-links');
+            const navItems = document.querySelectorAll('.nav-links a');
+            const sections = document.querySelectorAll('section');
+
+            // Scroll effect for navbar
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+
+                // Update active nav link based on scroll position
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (scrollY >= (sectionTop - 200)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navItems.forEach(item => {
+                    item.classList.remove('active');
+                    if (item.getAttribute('href').substring(1) === current) {
+                        item.classList.add('active');
+                    }
+                });
+            });
+
+            // Mobile menu toggle
+            mobileToggle.addEventListener('click', function() {
+                mobileToggle.classList.toggle('active');
+                navLinks.classList.toggle('active');
+            });
+
+            // Close mobile menu when clicking a link
+            navItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    // Handle smooth scrolling for anchor links
+                    if (this.getAttribute('href').startsWith('#')) {
+                        e.preventDefault();
+                        const targetId = this.getAttribute('href').substring(1);
+                        const targetSection = document.getElementById(targetId);
+                        if (targetSection) {
+                            window.scrollTo({
+                                top: targetSection.offsetTop,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+
+                    mobileToggle.classList.remove('active');
+                    navLinks.classList.remove('active');
+                    navItems.forEach(link => link.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            // Initialize section animations
+            function initSectionAnimations() {
+                // About section animations
+                gsap.to('.about-text', {
+                    scrollTrigger: {
+                        trigger: '#about',
+                        start: 'top 80%',
+                        end: 'bottom 20%',
+                        toggleActions: 'play none none reverse'
+                    },
+                    opacity: 1,
+                    y: 0,
+                    duration: 1.2,
+                    ease: "power3.out"
+                });
+
+                gsap.to('.about-image', {
+                    scrollTrigger: {
+                        trigger: '#about',
+                        start: 'top 80%',
+                        end: 'bottom 20%',
+                        toggleActions: 'play none none reverse'
+                    },
+                    opacity: 1,
+                    x: 0,
+                    rotation: 0,
+                    duration: 1.2,
+                    ease: "power3.out",
+                    delay: 0.2
+                });
+
+                // Skills section animations
+                const skillCategories = document.querySelectorAll('.skill-category');
+                skillCategories.forEach((category, index) => {
+                    gsap.to(category, {
+                        scrollTrigger: {
+                            trigger: category,
+                            start: 'top 85%',
+                            end: 'bottom 20%',
+                            toggleActions: 'play none none reverse'
+                        },
+                        opacity: 1,
+                        y: 0,
+                        duration: 0.8,
+                        ease: "power3.out",
+                        delay: index * 0.1
+                    });
+                });
+
+                // Projects section animations
+                const projectCards = document.querySelectorAll('.project-card');
+                projectCards.forEach((card, index) => {
+                    gsap.to(card, {
+                        scrollTrigger: {
+                            trigger: card,
+                            start: 'top 85%',
+                            end: 'bottom 20%',
+                            toggleActions: 'play none none reverse'
+                        },
+                        opacity: 1,
+                        y: 0,
+                        scale: 1,
+                        duration: 0.8,
+                        ease: "power3.out",
+                        delay: index * 0.1,
+                        onComplete: () => {
+                            card.classList.add('in-view');
+                        }
+                    });
+                });
+
+                // YouTube video animations
+                const videoContainers = document.querySelectorAll('.project-video-container');
+                videoContainers.forEach((container, index) => {
+                    gsap.to(container, {
+                        scrollTrigger: {
+                            trigger: container,
+                            start: 'top 85%',
+                            end: 'bottom 20%',
+                            toggleActions: 'play none none reverse'
+                        },
+                        opacity: 1,
+                        y: 0,
+                        duration: 0.8,
+                        ease: "power3.out",
+                        delay: index * 0.1
+                    });
+                });
+
+                // Contact section animations
+                gsap.to('.contact-info', {
+                    scrollTrigger: {
+                        trigger: '#contact',
+                        start: 'top 80%',
+                        end: 'bottom 20%',
+                        toggleActions: 'play none none reverse'
+                    },
+                    opacity: 1,
+                    x: 0,
+                    duration: 1,
+                    ease: "power3.out"
+                });
+
+                gsap.to('.contact-form', {
+                    scrollTrigger: {
+                        trigger: '#contact',
+                        start: 'top 80%',
+                        end: 'bottom 20%',
+                        toggleActions: 'play none none reverse'
+                    },
+                    opacity: 1,
+                    x: 0,
+                    duration: 1,
+                    ease: "power3.out",
+                    delay: 0.2
+                });
+
+                // Form element animations
+                const formElements = document.querySelectorAll('.form-label, .form-input, .form-textarea, .submit-btn');
+                formElements.forEach((element, index) => {
+                    gsap.to(element, {
+                        scrollTrigger: {
+                            trigger: '#contact',
+                            start: 'top 70%',
+                            end: 'bottom 20%',
+                            toggleActions: 'play none none reverse'
+                        },
+                        opacity: 1,
+                        y: 0,
+                        duration: 0.6,
+                        ease: "power3.out",
+                        delay: 0.3 + (index * 0.05)
+                    });
+                });
+
+                // Section title underline animation
+                const sections = document.querySelectorAll('.section');
+                sections.forEach(section => {
+                    ScrollTrigger.create({
+                        trigger: section,
+                        start: 'top 80%',
+                        onEnter: () => section.classList.add('in-view'),
+                        onLeaveBack: () => section.classList.remove('in-view')
+                    });
+                });
+            }
+
+            // Original animation code
+            function initializeAnimation() {
+                const backgroundTextItems = document.querySelectorAll(".text-item");
+                const backgroundImages = {
+                    default: document.getElementById("default-bg"),
+                    code: document.getElementById("code-bg"),
+                    build: document.getElementById("build-bg"),
+                    debug: document.getElementById("debug-bg")
+                };
+
+                function switchBackgroundImage(id) {
+                    Object.values(backgroundImages).forEach((bg) => {
+                        gsap.to(bg, {
+                            opacity: 0,
+                            duration: 0.8,
+                            ease: "customEase"
+                        });
+                    });
+                    const target = backgroundImages[id] || backgroundImages.default;
+                    gsap.to(target, {
+                        opacity: 1,
+                        duration: 0.8,
+                        ease: "customEase",
+                        delay: 0.2
+                    });
+                }
+
+                const alternativeTexts = {
+                    code: {
+                        BE: "BECOME",
+                        PRESENT: "MINDFUL",
+                        LISTEN: "HEAR",
+                        DEEPLY: "INTENTLY",
+                        OBSERVE: "NOTICE",
+                        "&": "+",
+                        FEEL: "SENSE",
+                        MAKE: "CREATE",
+                        BETTER: "IMPROVED",
+                        DECISIONS: "CHOICES",
+                        THE: "YOUR",
+                        CREATIVE: "ARTISTIC",
+                        PROCESS: "JOURNEY",
+                        IS: "FEELS",
+                        MYSTERIOUS: "MAGICAL",
+                        S: "START",
+                        I: "INSPIRE",
+                        M: "MAKE",
+                        P: "PURE",
+                        L: "LIGHT",
+                        C: "CREATE",
+                        T: "TRANSFORM",
+                        Y: "YOURS",
+                        "IS THE KEY": "UNLOCKS ALL",
+                        "FIND YOUR VOICE": "SPEAK YOUR TRUTH",
+                        "TRUST INTUITION": "FOLLOW INSTINCT",
+                        "EMBRACE SILENCE": "WELCOME STILLNESS",
+                        "QUESTION EVERYTHING": "CHALLENGE NORMS",
+                        TRUTH: "HONESTY",
+                        WISDOM: "INSIGHT",
+                        CODE: "CONCENTRATE",
+                        ATTENTION: "AWARENESS",
+                        AWARENESS: "CONSCIOUSNESS",
+                        PRESENCE: "BEING",
+                        SIMPLIFY: "MINIMIZE",
+                        REFINE: "PERFECT"
+                    },
+                    build: {
+                        BE: "EVOLVE",
+                        PRESENT: "ENGAGED",
+                        LISTEN: "ABSORB",
+                        DEEPLY: "FULLY",
+                        OBSERVE: "ANALYZE",
+                        "&": "→",
+                        FEEL: "EXPERIENCE",
+                        MAKE: "BUILD",
+                        BETTER: "STRONGER",
+                        DECISIONS: "SYSTEMS",
+                        THE: "EACH",
+                        CREATIVE: "ITERATIVE",
+                        PROCESS: "METHOD",
+                        IS: "BECOMES",
+                        MYSTERIOUS: "REVEALING",
+                        S: "STRUCTURE",
+                        I: "ITERATE",
+                        M: "METHOD",
+                        P: "PRACTICE",
+                        L: "LEARN",
+                        C: "CONSTRUCT",
+                        T: "TECHNIQUE",
+                        Y: "YIELD",
+                        "IS THE KEY": "DRIVES SUCCESS",
+                        "FIND YOUR VOICE": "DEVELOP YOUR STYLE",
+                        "TRUST INTUITION": "FOLLOW THE FLOW",
+                        "EMBRACE SILENCE": "VALUE PAUSES",
+                        "QUESTION EVERYTHING": "EXAMINE DETAILS",
+                        TRUTH: "CLARITY",
+                        WISDOM: "KNOWLEDGE",
+                        BUILD: "DIRECTION",
+                        ATTENTION: "PRECISION",
+                        AWARENESS: "UNDERSTANDING",
+                        PRESENCE: "ENGAGEMENT",
+                        SIMPLIFY: "STREAMLINE",
+                        REFINE: "OPTIMIZE"
+                    },
+                    debug: {
+                        BE: "SEE",
+                        PRESENT: "FOCUSED",
+                        LISTEN: "UNDERSTAND",
+                        DEEPLY: "CLEARLY",
+                        OBSERVE: "PERCEIVE",
+                        "&": "=",
+                        FEEL: "KNOW",
+                        MAKE: "ACHIEVE",
+                        BETTER: "CLEARER",
+                        DECISIONS: "VISION",
+                        THE: "THIS",
+                        CREATIVE: "INSIGHTFUL",
+                        PROCESS: "THINKING",
+                        IS: "BRINGS",
+                        MYSTERIOUS: "ILLUMINATING",
+                        S: "SHARP",
+                        I: "INSIGHT",
+                        M: "MINDFUL",
+                        P: "PRECISE",
+                        L: "LUCID",
+                        C: "CLEAR",
+                        T: "TRANSPARENT",
+                        Y: "YES",
+                        "IS THE KEY": "REVEALS TRUTH",
+                        "FIND YOUR VOICE": "DISCOVER YOUR VISION",
+                        "TRUST INTUITION": "BELIEVE YOUR EYES",
+                        "EMBRACE SILENCE": "SEEK STILLNESS",
+                        "QUESTION EVERYTHING": "CLARIFY ASSUMPTIONS",
+                        TRUTH: "REALITY",
+                        WISDOM: "PERCEPTION",
+                        DEBUG: "CLARITY",
+                        ATTENTION: "OBSERVATION",
+                        AWARENESS: "RECOGNITION",
+                        PRESENCE: "ALERTNESS",
+                        SIMPLIFY: "DISTILL",
+                        REFINE: "SHARPEN"
+                    }
+                };
+
+                backgroundTextItems.forEach((item) => {
+                    item.dataset.originalText = item.textContent;
+                    item.dataset.text = item.textContent;
+                    gsap.set(item, {
+                        opacity: 1
+                    });
+                });
+
+                const typeLines = document.querySelectorAll(".type-line");
+                typeLines.forEach((line, index) => {
+                    line.classList.add(index % 2 === 0 ? "odd" : "even");
+                });
+
+                const oddLines = document.querySelectorAll(".type-line.odd");
+                const evenLines = document.querySelectorAll(".type-line.even");
+                const TYPE_LINE_OPACITY = 0.015;
+
+                const state = {
+                    activeRowId: null,
+                    kineticAnimationActive: false,
+                    activeKineticAnimation: null,
+                    textRevealAnimation: null,
+                    transitionInProgress: false
+                };
+
+                const textRows = document.querySelectorAll(".text-row");
+                const splitTexts = {};
+
+                // Replace SplitText with manual splitting
+                textRows.forEach((row) => {
+                    const textElement = row.querySelector(".text-content");
+                    const rowId = row.dataset.rowId;
+                    splitTexts[rowId] = splitTextToChars(textElement);
+                    textElement.style.visibility = "visible";
+                });
+
+                function updateCharacterWidths() {
+                    const isMobile = window.innerWidth < 1024;
+                    textRows.forEach((row) => {
+                        const rowId = row.dataset.rowId;
+                        const textElement = row.querySelector(".text-content");
+                        const computedStyle = window.getComputedStyle(textElement);
+                        const currentFontSize = computedStyle.fontSize;
+                        const chars = splitTexts[rowId];
+
+                        chars.forEach((char, i) => {
+                            const charText = char.textContent.trim() || (char.querySelector(".char-inner")?.textContent || "");
+                            if (!charText && i === 0) return;
+
+                            let charWidth;
+                            if (isMobile) {
+                                const fontSizeValue = parseFloat(currentFontSize);
+                                charWidth = fontSizeValue * 0.6;
+                                if (!char.querySelector(".char-inner") && charText) {
+                                    char.textContent = "";
+                                    const innerSpan = document.createElement("span");
+                                    innerSpan.className = "char-inner";
+                                    innerSpan.textContent = charText;
+                                    char.appendChild(innerSpan);
+                                }
+                                char.style.width = `${charWidth}px`;
+                                char.style.maxWidth = `${charWidth}px`;
+                                char.dataset.charWidth = charWidth;
+                                char.dataset.hoverWidth = charWidth;
+                            } else {
+                                const tempSpan = document.createElement("span");
+                                tempSpan.style.position = "absolute";
+                                tempSpan.style.visibility = "hidden";
+                                tempSpan.style.fontSize = currentFontSize;
+                                tempSpan.style.fontFamily = "Longsile, sans-serif";
+                                tempSpan.textContent = charText;
+                                document.body.appendChild(tempSpan);
+                                const actualWidth = tempSpan.offsetWidth;
+                                document.body.removeChild(tempSpan);
+                                const fontSizeValue = parseFloat(currentFontSize);
+                                const fontSizeRatio = fontSizeValue / 160;
+                                const padding = 10 * fontSizeRatio;
+                                charWidth = Math.max(actualWidth + padding, 30 * fontSizeRatio);
+                                if (!char.querySelector(".char-inner") && charText) {
+                                    char.textContent = "";
+                                    const innerSpan = document.createElement("span");
+                                    innerSpan.className = "char-inner";
+                                    innerSpan.textContent = charText;
+                                    char.appendChild(innerSpan);
+                                }
+                                char.style.width = `${charWidth}px`;
+                                char.style.maxWidth = `${charWidth}px`;
+                                char.dataset.charWidth = charWidth;
+                                const hoverWidth = Math.max(charWidth * 1.8, 85 * fontSizeRatio);
+                                char.dataset.hoverWidth = hoverWidth;
+                            }
+                            char.style.setProperty("--char-index", i);
+                        });
+                    });
+                }
+
+                updateCharacterWidths();
+                window.addEventListener("resize", () => {
+                    clearTimeout(window.resizeTimer);
+                    window.resizeTimer = setTimeout(updateCharacterWidths, 250);
+                });
+
+                textRows.forEach((row, rowIndex) => {
+                    const rowId = row.dataset.rowId;
+                    const chars = splitTexts[rowId];
+                    gsap.set(chars, {
+                        opacity: 0,
+                        filter: "blur(15px)"
+                    });
+                    gsap.to(chars, {
+                        opacity: 1,
+                        filter: "blur(0px)",
+                        duration: 0.8,
+                        stagger: 0.09,
+                        ease: "customEase",
+                        delay: 0.15 * rowIndex
+                    });
+                });
+
+                function forceResetKineticAnimation() {
+                    if (state.activeKineticAnimation) {
+                        state.activeKineticAnimation.kill();
+                        state.activeKineticAnimation = null;
+                    }
+                    const kineticType = document.getElementById("kinetic-type");
+                    gsap.killTweensOf([kineticType, typeLines, oddLines, evenLines]);
+                    gsap.set(kineticType, {
+                        display: "flex",
+                        scale: 1,
+                        rotation: 0,
+                        opacity: 1,
+                        visibility: "visible"
+                    });
+                    gsap.set(typeLines, {
+                        opacity: TYPE_LINE_OPACITY,
+                        x: "0%"
+                    });
+                    state.kineticAnimationActive = false;
+                }
+
+                function startKineticAnimation(text) {
+                    forceResetKineticAnimation();
+                    const kineticType = document.getElementById("kinetic-type");
+                    kineticType.style.display = "flex";
+                    kineticType.style.opacity = "1";
+                    kineticType.style.visibility = "visible";
+
+                    const repeatedText = `${text} ${text} ${text}`;
+                    typeLines.forEach((line) => (line.textContent = repeatedText));
+
+                    setTimeout(() => {
+                        const timeline = gsap.timeline({
+                            onComplete: () => {
+                                state.kineticAnimationActive = false;
+                            }
+                        });
+                        timeline.to(kineticType, {
+                            duration: 1.4,
+                            ease: "customEase",
+                            scale: 2.7,
+                            rotation: -90
+                        });
+                        timeline.to(oddLines, {
+                            keyframes: [{
+                                x: "20%",
+                                duration: 1,
+                                ease: "customEase"
+                            }, {
+                                x: "-200%",
+                                duration: 1.5,
+                                ease: "customEase"
+                            }],
+                            stagger: 0.08
+                        }, 0);
+                        timeline.to(evenLines, {
+                            keyframes: [{
+                                x: "-20%",
+                                duration: 1,
+                                ease: "customEase"
+                            }, {
+                                x: "200%",
+                                duration: 1.5,
+                                ease: "customEase"
+                            }],
+                            stagger: 0.08
+                        }, 0);
+                        timeline.to(typeLines, {
+                            keyframes: [{
+                                opacity: 1,
+                                duration: 1,
+                                ease: "customEase"
+                            }, {
+                                opacity: 0,
+                                duration: 1.5,
+                                ease: "customEase"
+                            }],
+                            stagger: 0.05
+                        }, 0);
+                        state.kineticAnimationActive = true;
+                        state.activeKineticAnimation = timeline;
+                    }, 20);
+                }
+
+                function fadeOutKineticAnimation() {
+                    if (!state.kineticAnimationActive) return;
+                    if (state.activeKineticAnimation) {
+                        state.activeKineticAnimation.kill();
+                        state.activeKineticAnimation = null;
+                    }
+                    const kineticType = document.getElementById("kinetic-type");
+                    const fadeOutTimeline = gsap.timeline({
+                        onComplete: () => {
+                            gsap.set(kineticType, {
+                                scale: 1,
+                                rotation: 0,
+                                opacity: 1
+                            });
+                            gsap.set(typeLines, {
+                                opacity: TYPE_LINE_OPACITY,
+                                x: "0%"
+                            });
+                            state.kineticAnimationActive = false;
+                        }
+                    });
+                    fadeOutTimeline.to(kineticType, {
+                        opacity: 0,
+                        scale: 0.8,
+                        duration: 0.5,
+                        ease: "customEase"
+                    });
+                }
+
+                function transitionBetweenRows(fromRow, toRow) {
+                    if (state.transitionInProgress) return;
+                    state.transitionInProgress = true;
+
+                    const fromRowId = fromRow.dataset.rowId;
+                    const toRowId = toRow.dataset.rowId;
+
+                    fromRow.classList.remove("active");
+                    const fromChars = splitTexts[fromRowId];
+                    const fromInners = fromRow.querySelectorAll(".char-inner");
+                    gsap.killTweensOf([...fromChars, ...fromInners]);
+
+                    toRow.classList.add("active");
+                    state.activeRowId = toRowId;
+                    const toText = toRow.querySelector(".text-content").dataset.text;
+                    const toChars = splitTexts[toRowId];
+                    const toInners = toRow.querySelectorAll(".char-inner");
+
+                    forceResetKineticAnimation();
+                    switchBackgroundImage(toRowId);
+                    startKineticAnimation(toText);
+
+                    if (state.textRevealAnimation) state.textRevealAnimation.kill();
+                    state.textRevealAnimation = createTextRevealAnimation(toRowId);
+
+                    gsap.set(fromChars, {
+                        maxWidth: (i, target) => parseFloat(target.dataset.charWidth)
+                    });
+                    gsap.set(fromInners, {
+                        x: 0
+                    });
+
+                    const timeline = gsap.timeline({
+                        onComplete: () => {
+                            state.transitionInProgress = false;
+                        }
+                    });
+                    timeline.to(toChars, {
+                        maxWidth: (i, target) => parseFloat(target.dataset.hoverWidth),
+                        duration: 0.64,
+                        stagger: 0.04,
+                        ease: "customEase"
+                    }, 0);
+                    timeline.to(toInners, {
+                        x: -35,
+                        duration: 0.64,
+                        stagger: 0.04,
+                        ease: "customEase"
+                    }, 0.05);
+                }
+
+                function createTextRevealAnimation(rowId) {
+                    const timeline = gsap.timeline();
+                    timeline.to(backgroundTextItems, {
+                        opacity: 0.3,
+                        duration: 0.5,
+                        ease: "customEase"
+                    });
+                    timeline.call(() => {
+                        backgroundTextItems.forEach((item) => item.classList.add("highlight"));
+                    });
+                    timeline.call(() => {
+                        backgroundTextItems.forEach((item) => {
+                            const original = item.dataset.text;
+                            if (alternativeTexts[rowId]?. [original]) {
+                                item.textContent = alternativeTexts[rowId][original];
+                            }
+                        });
+                    }, null, "+=0.5");
+                    timeline.call(() => {
+                        backgroundTextItems.forEach((item) => {
+                            item.classList.remove("highlight");
+                            item.classList.add("highlight-reverse");
+                        });
+                    });
+                    timeline.call(() => {
+                        backgroundTextItems.forEach((item) => {
+                            item.classList.remove("highlight-reverse");
+                        });
+                    }, null, "+=0.5");
+                    return timeline;
+                }
+
+                function resetBackgroundTextWithAnimation() {
+                    const timeline = gsap.timeline();
+                    timeline.call(() => {
+                        backgroundTextItems.forEach((item) => item.classList.add("highlight"));
+                    });
+                    timeline.call(() => {
+                        backgroundTextItems.forEach((item) => {
+                            item.textContent = item.dataset.originalText;
+                        });
+                    }, null, "+=0.5");
+                    timeline.call(() => {
+                        backgroundTextItems.forEach((item) => {
+                            item.classList.remove("highlight");
+                            item.classList.add("highlight-reverse");
+                        });
+                    });
+                    timeline.call(() => {
+                        backgroundTextItems.forEach((item) => {
+                            item.classList.remove("highlight-reverse");
+                        });
+                    }, null, "+=0.5");
+                    timeline.to(backgroundTextItems, {
+                        opacity: 1,
+                        duration: 0.5,
+                        ease: "customEase"
+                    });
+                    return timeline;
+                }
+
+                function activateRow(row) {
+                    const rowId = row.dataset.rowId;
+                    if (state.activeRowId === rowId || state.transitionInProgress) return;
+
+                    const activeRow = document.querySelector(".text-row.active");
+                    if (activeRow) {
+                        transitionBetweenRows(activeRow, row);
+                    } else {
+                        row.classList.add("active");
+                        state.activeRowId = rowId;
+                        const text = row.querySelector(".text-content").dataset.text;
+                        const chars = splitTexts[rowId];
+                        const innerSpans = row.querySelectorAll(".char-inner");
+
+                        switchBackgroundImage(rowId);
+                        startKineticAnimation(text);
+                        if (state.textRevealAnimation) state.textRevealAnimation.kill();
+                        state.textRevealAnimation = createTextRevealAnimation(rowId);
+
+                        const timeline = gsap.timeline();
+                        timeline.to(chars, {
+                            maxWidth: (i, target) => parseFloat(target.dataset.hoverWidth),
+                            duration: 0.64,
+                            stagger: 0.04,
+                            ease: "customEase"
+                        }, 0);
+                        timeline.to(innerSpans, {
+                            x: -35,
+                            duration: 0.64,
+                            stagger: 0.04,
+                            ease: "customEase"
+                        }, 0.05);
+                    }
+                }
+
+                function deactivateRow(row) {
+                    const rowId = row.dataset.rowId;
+                    if (state.activeRowId !== rowId || state.transitionInProgress) return;
+
+                    state.activeRowId = null;
+                    row.classList.remove("active");
+                    switchBackgroundImage("default");
+                    fadeOutKineticAnimation();
+
+                    if (state.textRevealAnimation) state.textRevealAnimation.kill();
+                    state.textRevealAnimation = resetBackgroundTextWithAnimation();
+
+                    const chars = splitTexts[rowId];
+                    const innerSpans = row.querySelectorAll(".char-inner");
+                    const timeline = gsap.timeline();
+                    timeline.to(innerSpans, {
+                        x: 0,
+                        duration: 0.64,
+                        stagger: 0.03,
+                        ease: "customEase"
+                    }, 0);
+                    timeline.to(chars, {
+                        maxWidth: (i, target) => parseFloat(target.dataset.charWidth),
+                        duration: 0.64,
+                        stagger: 0.03,
+                        ease: "customEase"
+                    }, 0.05);
+                }
+
+                textRows.forEach((row) => {
+                    const interactiveArea = row.querySelector(".interactive-area");
+                    interactiveArea.addEventListener("mouseenter", () => activateRow(row));
+                    interactiveArea.addEventListener("mouseleave", () => {
+                        if (state.activeRowId === row.dataset.rowId) deactivateRow(row);
+                    });
+                    row.addEventListener("click", () => activateRow(row));
+                });
+
+                // Animate "IS THE KEY" on load
+                const simplicity = document.querySelector('.text-item[data-text="IS THE KEY"]');
+                if (simplicity) {
+                    const chars = splitTextToChars(simplicity);
+                    gsap.from(chars, {
+                        opacity: 0,
+                        scale: 0.5,
+                        duration: 1,
+                        stagger: 0.015,
+                        ease: "customEase",
+                        delay: 1
+                    });
+                }
+
+                backgroundTextItems.forEach((item, index) => {
+                    const delay = index * 0.1;
+                    gsap.to(item, {
+                        opacity: 0.85,
+                        duration: 2 + (index % 3),
+                        repeat: -1,
+                        yoyo: true,
+                        ease: "sine.inOut",
+                        delay
+                    });
+                });
+            }
+
+            document.fonts.ready.then(() => {
+                initializeAnimation();
+                initSectionAnimations();
+            });
+        });
+
+
+
+
+
+
+
+
+
+
+
+        // Cursor Sparkles Functionality
+        const sparkleContainer = document.getElementById('sparkle-container');
+
+        function createSparkle(event) {
+            const sparkle = document.createElement('div');
+            sparkle.classList.add('sparkle');
+
+            // Set random position near the cursor for the sparkle to appear
+            const size = Math.random() * 4 + 4; // Random size between 4px and 8px
+            const posX = event.clientX + (Math.random() - 0.5) * 30; // Randomize slightly around the cursor
+            const posY = event.clientY + (Math.random() - 0.5) * 30;
+
+            sparkle.style.width = `${size}px`;
+            sparkle.style.height = `${size}px`;
+            sparkle.style.left = `${posX}px`;
+            sparkle.style.top = `${posY}px`;
+
+            sparkleContainer.appendChild(sparkle);
+
+            // Remove the sparkle after animation ends (1 second)
+            setTimeout(() => {
+                sparkle.remove();
+            }, 1000); // Matches the animation duration
+        }
+
+        // Listen for mousemove event to trigger sparkle creation
+        document.addEventListener('mousemove', createSparkle);
+
+        // Form submission handling
+        document.querySelector('.contact-form').addEventListener('submit', function(e) {
+            const submitBtn = this.querySelector('.submit-btn');
+            const originalText = submitBtn.innerHTML;
+
+            // Show loading state
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            submitBtn.disabled = true;
+
+            // Reset after 5 seconds if something goes wrong
+            setTimeout(() => {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }, 5000);
+        });
+
+
+
+
+        let cursor = document.querySelector(".cursor");
+        let cursor2 = document.querySelector(".cursor2");
+        let cursorScale = document.querySelectorAll(".cursor-scale");
+        let mouseX = 0;
+        let mouseY = 0;
+
+        gsap.to({}, 0.016, {
+            repeat: -1,
+            onRepeat: function() {
+                gsap.set(cursor, {
+                    css: {
+                        left: mouseX,
+                        top: mouseY
+                    }
+                });
+                gsap.set(cursor2, {
+                    css: {
+                        left: mouseX,
+                        top: mouseY
+                    }
+                });
+            }
+        });
+
+        window.addEventListener("mousemove", (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        cursorScale.forEach((link) => {
+            link.addEventListener("mousemove", () => {
+                cursor.classList.add("grow");
+                if (link.classList.contains("small")) {
+                    cursor.classList.remove("grow");
+                    cursor.classList.add("grow-small");
+                }
+            });
+
+            link.addEventListener("mouseleave", () => {
+                cursor.classList.remove("grow");
+                cursor.classList.remove("grow-small");
+            });
+        });
+    </script>
+    <script></script>
+</body>
+
+</html>
